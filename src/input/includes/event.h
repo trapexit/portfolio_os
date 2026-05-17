@@ -241,6 +241,19 @@ typedef struct CharacterEventData {
   uint32         ced_ModifierKeys;    /* left justified ? */
 } CharacterEventData;
 
+/* Modifier-key bits packed into ced_ModifierKeys. The original 3DO
+ * author left the format TBD (comment above is literally "left
+ * justified ?" with a question mark) and neither Portfolio 1.x nor
+ * M2 ship code that actually populates this field, so the bit
+ * assignments here are our reconstruction. Low-bit packing matches
+ * the most common conventions on contemporary platforms. */
+#define KBM_SHIFT      0x00000001u
+#define KBM_CTRL       0x00000002u
+#define KBM_ALT        0x00000004u
+#define KBM_CAPSLOCK   0x00000008u
+#define KBM_NUMLOCK    0x00000010u
+#define KBM_SCROLLLOCK 0x00000020u
+
 typedef struct KeyboardEventData {
   uint32         ked_KeyMatrix[8];
 } KeyboardEventData;
