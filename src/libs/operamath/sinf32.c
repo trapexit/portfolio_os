@@ -8,12 +8,8 @@
 *								*
 * Last update:  15-Mar-93					*
 *								*
-* Copyright (c) 1992, 1993, The 3DO Company                     *
-* All rights reserved						*
-* This program is proprietary and confidential			*
 *								*
 \***************************************************************/
-
 
 #include "mathfolio.h"
 extern ulong _sintable[];

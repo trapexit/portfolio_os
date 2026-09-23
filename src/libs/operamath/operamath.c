@@ -6,12 +6,8 @@
 *								*
 * Last update:  15-Sep-94					*
 *								*
-* Copyright (c) 1992, 1993, 1994, The 3DO Company               *
-* All rights reserved						*
-* This program is proprietary and confidential			*
 *								*
 \***************************************************************/
-
 
 #define DBUG(x)	{ printf x ; }
 #define DBUGMATH(x) /* { printf x ; } */
@@ -46,7 +42,6 @@
 /* pull in version string for the link library */
 #ifdef DEVELOPMENT
 extern char *operamathlib_version;
-static void *operlib_version = &operamathlib_version;
 #endif
 
 

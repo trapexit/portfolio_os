@@ -1,0 +1,19 @@
+# $Id: startopera,v 1.27 1994/08/06 00:20:23 peabody Exp $
+
+alias aiff $audio/aiff
+alias dsp $audio/dsp
+alias languages $drivers/Languages
+alias tuners $drivers/Tuners
+alias programs $boot/System/Programs
+alias fonts {/rom2/System/Graphics/Fonts|$boot/System/Graphics/Fonts}
+alias c $programs
+alias s $scripts
+alias app $boot
+
+fg
+$c/fscheck
+
+bg
+$tasks/eventbroker@
+
+$boot/AppStartup%

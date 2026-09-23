@@ -8,12 +8,8 @@
 ;
 ; User mode routines
 ;
-; Copyright (c) 1992, 1993, The 3DO Company, Inc.
-; All rights reserved.
-; This document is proprietary and confidential
 ;
 ;------------------------------------------------------
-
 
 		INCLUDE	registers.i
 		INCLUDE macros.i

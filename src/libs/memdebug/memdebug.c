@@ -35,7 +35,6 @@
 /* pull in version string for the link library */
 #ifdef DEVELOPMENT
 extern char *memdebuglib_version;
-static void *memdlib_version = &memdebuglib_version;
 #endif
 
 
