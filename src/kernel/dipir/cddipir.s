@@ -7,8 +7,13 @@
 	AREA |ASMCODE|, CODE, READONLY
 
 
-	; The 3DOBinHeader
-	DCD	0,0,0,0,0,0,0,0
+	; The 3DOBinHeader.  Only the ItemNode version/revision is set: the
+	; disc packer copies it into the boot_code ROM tag, and a ROM dipir
+	; calls this disc dipir only when that version is not older than its
+	; own (CallCDROMDipir).  3.0 is this project's release version.
+	DCD	0,0,0,0,0
+	DCB	3,0,0,0		; n_Version, n_Revision, n_FolioFlags, n_ItemFlags
+	DCD	0,0
 	DCD	0,0,0,0,0,0,0,0
 	DCD	0,0,0,0,0,0,0,0
 	DCD	0,0,0,0,0,0,0,0

@@ -176,9 +176,13 @@ the matching files in the sourced devkit:
 `os_code` is composed by the in-tree `makeboot` helper from the
 source-built `sherry`, `operator` and `fs` images at their historical
 load addresses; `misc_code` is a one-member container. Both are signed
-with the 3DO key. `boot_code` is built from the DIPIR
-sources, encrypted, then signed. Control-port drivers are wrapped in their
-PodROM checksum header by the in-tree `romify` helper.
+with the 3DO key. `boot_code` is built from the DIPIR sources, signed with
+the 3DO key, encrypted, then signed again, which is the layout the ROM
+checks. Its header carries this release's version, 3.0 (stock Portfolio 2.5
+discs carry 2.5): the disc packer copies that into the boot_code ROM tag,
+and a ROM runs the disc dipir only when the tag is not older than its own
+dipir. Control-port drivers are wrapped in their PodROM checksum
+header by the in-tree `romify` helper.
 
 ### One Makefile, no second copy of the rules
 

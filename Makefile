@@ -180,12 +180,15 @@ $(1): $(2) Makefile build/host/makeboot | $(dir $(1))
 	$(TDT) sign-file --key-name 3do --replace --write "$(1)"
 endef
 
+# The ROM dipir checks boot_code with the 3DO key twice: once over the
+# encrypted file and once more over the decrypted image.
 define BOOT_TEMPLATE
 BUILD_TARGETS += $(1)
 $(1): $(2) Makefile | $(dir $(1))
 	cp -- "$(2)" "$(1)"
+	$(TDT) sign-file --key-name 3do --append --write "$(1)"
 	$(TDT) encrypt-file "$(1)"
-	$(TDT) sign-file --key-name app --append --write "$(1)"
+	$(TDT) sign-file --key-name 3do --append --write "$(1)"
 endef
 
 build/host/romify: src/host/romify/romify.c src/include/input/podrom.h Makefile | build/host/
